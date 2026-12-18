@@ -102,26 +102,6 @@
   };
   document.querySelectorAll('.reveal-words').forEach(splitWords);
 
-  // Highlights gallery: previous / next buttons.
-  document.querySelectorAll('.hl-track').forEach(function (track) {
-    var section = track.closest('section');
-    var prev = section.querySelector('.hl-btn[data-dir="-1"]');
-    var next = section.querySelector('.hl-btn[data-dir="1"]');
-    var step = function () {
-      var card = track.querySelector('.hl-card');
-      return card ? card.getBoundingClientRect().width + 20 : 300;
-    };
-    var sync = function () {
-      prev.disabled = track.scrollLeft < 8;
-      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
-    };
-    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
-    track.addEventListener('scroll', sync, { passive: true });
-    window.addEventListener('resize', sync);
-    sync();
-  });
-
   if (reduce || !('IntersectionObserver' in window)) {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
     document.querySelectorAll('.term').forEach(function (el) { el.classList.add('in'); });
@@ -171,6 +151,38 @@
     }, { passive: true });
     window.addEventListener('resize', renderScene);
     renderScene();
+  }
+
+  // Features gallery: pin the section and turn vertical scrolling into sideways
+  // movement, one pixel for one pixel, then let the page scroll on after the last card.
+  // Only on wide screens tall enough to show the whole section; elsewhere it swipes.
+  var pinSection = document.getElementById('features');
+  var pinTrack = pinSection && pinSection.querySelector('.hl-track');
+  var pinSticky = pinSection && pinSection.querySelector('.hl-sticky');
+  if (pinTrack && pinSticky) {
+    var NAV = 48, pinMax = 0;
+    var pinScroll = function () {
+      if (!pinMax) return;
+      var p = Math.max(0, Math.min(1, (NAV - pinSection.getBoundingClientRect().top) / pinMax));
+      pinTrack.scrollLeft = p * pinMax;
+    };
+    var pinSetup = function () {
+      pinSection.classList.add('hl-pin');
+      pinSection.style.height = '';
+      var avail = window.innerHeight - NAV;
+      var fits = window.innerWidth > 760 && pinSticky.scrollHeight <= avail;
+      pinMax = fits ? pinTrack.scrollWidth - pinTrack.clientWidth : 0;
+      if (pinMax > 0) {
+        pinSection.style.height = (avail + pinMax) + 'px';
+        pinScroll();
+      } else {
+        pinMax = 0;
+        pinSection.classList.remove('hl-pin');
+      }
+    };
+    window.addEventListener('scroll', function () { requestAnimationFrame(pinScroll); }, { passive: true });
+    window.addEventListener('resize', pinSetup);
+    pinSetup();
   }
 
   // Fade and slide sections in as they scroll into view.

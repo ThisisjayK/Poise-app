@@ -290,11 +290,13 @@ kbd {
 .hl-art.desk { position: relative; inset: auto; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; }
 .hl-art .phud { font-size: calc((var(--cw) - 40px) / 29.63); position: relative; }
 .hl-card:not(.play) * { animation-play-state: paused !important; }
-.hl-nav { display: flex; justify-content: flex-end; gap: 14px; }
-.hl-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; background: rgba(210, 210, 215, 0.64); display: grid; place-items: center; cursor: pointer; transition: background 0.2s, opacity 0.2s; }
-.hl-btn:hover { background: rgba(223, 223, 227, 0.95); }
-.hl-btn:disabled { opacity: 0.35; cursor: default; }
-.hl-btn svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Pinned gallery (main.js adds .hl-pin when the section fits the screen): the section
+   holds still under the nav while scrolling down slides the cards sideways. */
+.hl-pin { padding-block: 0; }
+.hl-pin .hl-sticky { position: sticky; top: 48px; height: calc(100vh - 48px); display: flex; flex-direction: column; justify-content: center; }
+.hl-pin .hl { margin-top: 28px; }
+.hl-pin .hl-track { overflow-x: hidden; scroll-snap-type: none; scroll-behavior: auto; }
+.hl-pin .hl-card { height: clamp(540px, calc(100vh - 300px), 620px); }
 
 /* Card: Grounded in you. Sources light up, then the "Based on" line glows. */
 .src-chips { display: flex; gap: 8px; }

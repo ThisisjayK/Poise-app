@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Poise · Interview prep that sits under your webcam</title>
-  <meta name="description" content="Poise is a native Mac menu-bar app for interview practice and preparation. It listens to call audio on your Mac and shows short cues grounded in your own resume and stories.">
+  <title>Poise · Interview prep for Mac, before and during the call</title>
+  <meta name="description" content="Poise is a native Mac app for interview preparation. Prepare for each interview in a chat that knows your profile and the company, then turn on Interview Mode for short cues from your own stories during the call.">
   <meta name="theme-color" content="#f5f5f7">
-  <meta property="og:title" content="Poise · Interview prep that sits under your webcam">
-  <meta property="og:description" content="A native Mac app that turns your own resume and stories into short, glanceable cues. Bring your own AI. Your data stays on your Mac.">
+  <meta property="og:title" content="Poise · Interview prep for Mac, before and during the call">
+  <meta property="og:description" content="Prepare for each interview with Poise, then get short cues from your own stories during the call. Bring your own AI. Your data stays on your Mac.">
   <meta property="og:image" content="assets/poise-logo.png">
   <link rel="icon" href="assets/poise-logo.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/poise-logo.png">
@@ -28,6 +28,11 @@
   <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.6" y="2.5" width="6.8" height="12" rx="3.4" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-wavecircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 10.5v3M10 8.5v7M12 7v10M14 9v6M16 10.8v2.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-compose" viewBox="0 0 24 24"><path d="M11 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.6 3.6a1.8 1.8 0 0 1 2.6 2.6L12.5 14l-3.3.8.8-3.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.5V5.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14 5.5v15M14 10h4.5A1.5 1.5 0 0 1 20 11.5v9M2.5 20.5h19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8h3M7.5 12h3M7.5 16h3M16.5 14h.5M16.5 17h.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M12 17V7.5M7.8 11.5 12 7.3l4.2 4.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +43,8 @@
       <img src="assets/poise-logo.png" alt="" width="30" height="30">
     </a>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#how">How it works</a>
+      <a href="#prep">Prep</a>
+      <a href="#window">Interview Mode</a>
       <a href="#features">Features</a>
       <a href="#ai">Your AI</a>
       <a href="#privacy">Privacy</a>
@@ -56,7 +62,7 @@
     <div class="wrap hero-copy">
       <img class="hero-logo reveal" src="assets/poise-logo.png" alt="Poise app icon" width="240" height="240">
       <h1 class="headline reveal">Your best answers.<br>Right under <span class="nw">the lens.</span></h1>
-      <p class="lede reveal">Interview practice and preparation for Mac, grounded in your own resume and stories.</p>
+      <p class="lede reveal">Prepare for every interview on your Mac. During the call, a short cue from your own stories sits right under your webcam.</p>
       <div class="cta-row reveal">
         <a class="btn" href="#get-poise">Get the code</a>
         <a class="btn btn-ghost" href="#how">Learn more</a>
@@ -64,12 +70,53 @@
     </div>
   </section>
 
+  <!-- ============ PREP CHAT (the main window, drawn to match MainWindowView.swift) ============ -->
+  <section class="section prep" id="prep">
+    <div class="wrap">
+      <p class="eyebrow center reveal">Before the call</p>
+      <h2 class="title center reveal">Prepare with Poise.</h2>
+      <p class="sub center reveal">Ask about a company, practise an answer or work on a story. Poise answers from your profile, your notes on the company and the interview ahead.</p>
+    </div>
+    <div class="mw-stage reveal" aria-hidden="true">
+      <div class="mw">
+        <div class="mw-side">
+          <div class="mw-lights"><i></i><i></i><i></i></div>
+          <div class="mw-brand"><img src="assets/poise-logo.png" alt="">Poise</div>
+          <ul class="mw-nav">
+            <li><svg><use href="#i-compose"/></svg>New Chat</li>
+            <li><svg><use href="#i-cal"/></svg>Upcoming<span class="mw-badge">1</span></li>
+            <li><svg><use href="#i-building"/></svg>Companies</li>
+            <li><svg><use href="#i-clock"/></svg>History</li>
+          </ul>
+          <p class="mw-sec">Chats</p>
+          <ul class="mw-nav">
+            <li class="on">Northwind · Phone screen</li>
+            <li>Contoso · Product sense</li>
+          </ul>
+          <div class="mw-mode"><div><b>Interview Mode</b><small>Shows Poise during your call</small></div><span class="mw-switch"></span></div>
+        </div>
+        <div class="mw-main">
+          <div class="mw-col">
+            <p class="mw-user">What should I lead with in my Northwind phone screen?</p>
+            <p class="mw-bot">Lead with the campus shuttle app. Your Northwind notes say the team wants research that turns into shipped work, and that story has both: rider interviews, a feature list cut to the two problems riders named most, and a launch in six weeks.</p>
+            <p class="mw-bot">Keep it under two minutes, then ask how their team runs discovery.</p>
+            <p class="mw-user">Ask me a follow-up they might use.</p>
+            <p class="mw-bot">“You cut the list to two problems. How did you decide, and who disagreed?”</p>
+          </div>
+          <div class="mw-composer"><span class="mw-field">Ask Poise…</span><span class="mw-co"><svg><use href="#i-building"/></svg>Northwind</span><svg class="mw-send"><use href="#i-send"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <p class="scene-note">Illustration with sample content. Answers come from your own profile and company notes, through the AI provider you choose.</p>
+  </section>
+
   <!-- ============ PRODUCT SCENE (scroll-driven) ============ -->
-  <section class="scene" id="window" aria-label="The answer window">
+  <section class="scene" id="window" aria-label="Interview Mode">
     <div class="scene-sticky">
       <div class="scene-copy">
-        <h2 class="title">The answer window.</h2>
-        <p class="lede">A small cue under your webcam. Your story, your numbers, one glance.</p>
+        <p class="eyebrow">During the call</p>
+        <h2 class="title">Interview Mode.</h2>
+        <p class="lede">Turn it on when the call starts. A small cue sits under your webcam: your story, your numbers, one glance.</p>
       </div>
 
       <div class="laptop" aria-hidden="true">
@@ -160,7 +207,7 @@
       </div>
 
       <ol class="scene-steps">
-        <li data-step="0">Start a mock interview on your Mac.</li>
+        <li data-step="0">Turn on Interview Mode when the call starts.</li>
         <li data-step="1">The interviewer asks. Poise hears it on your Mac.</li>
         <li data-step="2">A cue from your own stories appears.</li>
       </ol>
@@ -171,7 +218,7 @@
   <!-- ============ STATEMENT (scroll-lit words) ============ -->
   <section class="statement">
     <div class="wrap narrow">
-      <p class="lit" data-lit>Interviews reward the stories you already have. Under pressure, the right one is hard to find. Poise keeps your own examples, numbers and frameworks one glance away, so you can practice telling them clearly and walk in prepared.</p>
+      <p class="lit" data-lit>Interviews reward the stories you already have. Under pressure, the right one is hard to find. Poise keeps your own examples, numbers and frameworks one glance away, so you can prepare each one and tell it clearly when it counts.</p>
     </div>
   </section>
 
@@ -183,18 +230,18 @@
       <div class="steps">
         <article class="step reveal">
           <span class="step-num">1</span>
-          <h3>Write your profile once.</h3>
-          <p>Add your resume, your best stories, your projects and notes on the company. Poise uses only what you give it.</p>
+          <h3>Tell Poise about you.</h3>
+          <p>Add your resume, your best stories and notes on each company. Connect your calendar and Poise suggests your upcoming interviews, or add them yourself.</p>
         </article>
         <article class="step reveal">
           <span class="step-num">2</span>
-          <h3>Start a session.</h3>
-          <p>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>. Poise listens to your Mac's audio for a mock call, or to your microphone for solo practice.</p>
+          <h3>Prepare in chat.</h3>
+          <p>Start whenever you like. Pick an interview and Poise helps you plan answers, practise stories and get ready for follow-ups.</p>
         </article>
         <article class="step reveal">
           <span class="step-num">3</span>
-          <h3>Glance, then answer.</h3>
-          <p>When a question lands, a short cue appears in a small window you can park right under your webcam.</p>
+          <h3>Turn on Interview Mode.</h3>
+          <p>A small window appears under your webcam. Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd> to listen, and a short cue appears when a question lands.</p>
         </article>
       </div>
     </div>
@@ -205,10 +252,18 @@
    <div class="hl-sticky">
     <div class="wrap">
       <p class="eyebrow reveal">Features</p>
-      <h2 class="title reveal">Small window. Serious prep.</h2>
+      <h2 class="title reveal">Before the call. And during it.</h2>
     </div>
     <div class="hl reveal">
       <div class="hl-track" tabindex="0" role="region" aria-label="Feature highlights">
+        <article class="hl-card">
+          <div class="hl-text"><h3>Finds your interviews.</h3><p>Connect your calendar and Poise suggests the events that look like interviews. Add the right ones; nothing changes in your calendar.</p></div>
+          <div class="hl-art lite" aria-hidden="true"><div class="mwp"><p class="mwp-sec">Suggestions from Calendar</p><div class="mwp-row"><span class="mwp-day"><small class="today">Thu</small>7</span><span class="mwp-txt"><b>Northwind · Phone screen</b><small>10:00 – 10:30 AM</small></span><span class="mwp-btn quiet">Ignore</span><span class="mwp-btn">Add</span></div><p class="mwp-sec">Interviews</p><div class="mwp-row"><span class="mwp-day"><small>Mon</small>11</span><span class="mwp-txt"><b>Contoso · Product sense</b><small>2:00 – 2:45 PM</small></span></div><div class="mwp-row"><span class="mwp-day"><small>Wed</small>13</span><span class="mwp-txt"><b>Tailspin · Final round</b><small>11:00 AM – 12:00 PM</small></span></div></div></div>
+        </article>
+        <article class="hl-card">
+          <div class="hl-text"><h3>Notes for each company.</h3><p>Keep the role, why you want it and what you know about the team. Poise uses them in that company's chats and calls.</p></div>
+          <div class="hl-art lite" aria-hidden="true"><div class="mwp"><div class="mwp-co"><b>Northwind</b><small>Associate Product Manager</small><p class="mwp-sec">Why this company</p><p>Their transit app serves riders like the ones I interviewed for the campus shuttle.</p><p class="mwp-sec">What I know</p><p>Small team. Ships every two weeks. Values research that turns into shipped work.</p></div><div class="mwp-co dim"><b>Contoso</b><small>Product Manager Intern</small></div></div></div>
+        </article>
         <article class="hl-card">
           <div class="hl-text"><h3>No meeting bot.</h3><p>Poise never joins your call as a participant. It listens to the audio already playing on your Mac, with nothing to invite or admit.</p></div>
           <div class="hl-art desk" aria-hidden="true"><div class="desk-sheen"></div><div class="phud "><div class="ph-tabs"><span class="ph-tab on">Live</span><span class="ph-tab">Practice</span><span class="ph-tab">History</span></div><div class="ph-div"></div><div class="ph-body"><div class="ph-empty show"><svg class="voice voice-dark ph-bigwave" viewBox="0 0 600 64" preserveAspectRatio="none"></svg><b>Listening to Call + Mic</b><small>Questions and answer cues will appear here.</small></div></div><div class="ph-div"></div><div class="ph-bar"><span class="ph-pill on"><span class="ph-lvl"><i></i><i></i><i></i><i></i></span>Listening</span><span class="ph-ask"><span>Ask Poise</span><span class="ph-ret"><svg><use href="#i-return"/></svg></span></span><svg class="ph-more"><use href="#i-ellipsis"/></svg></div></div></div>
@@ -230,11 +285,11 @@
           <div class="hl-art desk" aria-hidden="true"><div class="desk-sheen"></div><div class="phud "><div class="ph-tabs"><span class="ph-tab">Live</span><span class="ph-tab on">Practice</span><span class="ph-tab">History</span></div><div class="ph-div"></div><div class="ph-body"><div class="ph-empty show"><svg class="voice voice-dark ph-bigwave" viewBox="0 0 600 64" preserveAspectRatio="none"></svg><b>Listening to your mic</b><small>Ask yourself a question out loud, or type one below.</small></div></div><div class="ph-live"><i class="me"></i><span>ME: So the first thing I would do is talk to five riders…</span></div><div class="ph-div"></div><div class="ph-bar"><span class="ph-pill on"><span class="ph-lvl"><i></i><i></i><i></i><i></i></span>Listening</span><span class="ph-ask"><span>Type a practice question</span><span class="ph-ret"><svg><use href="#i-return"/></svg></span></span><svg class="ph-more"><use href="#i-ellipsis"/></svg></div></div></div>
         </article>
         <article class="hl-card">
-          <div class="hl-text"><h3>Look back after.</h3><p>The History tab lists every question from the meeting with the answer Poise gave. Past meetings are kept only if you turn saving on.</p></div>
-          <div class="hl-art desk" aria-hidden="true"><div class="desk-sheen"></div><div class="phud"><div class="ph-tabs"><span class="ph-tab">Live</span><span class="ph-tab">Practice</span><span class="ph-tab on">History</span></div><div class="ph-div"></div><div class="ph-head"><span><svg class="ph-chev"><use href="#i-chev-l"/></svg>Meetings</span><span>Copy transcript</span></div><div class="ph-title">Mock interview · Product sense</div><div class="ph-div"></div><div class="ph-hist"><div class="ph-row open"><div class="ph-rq"><time>2:14</time><b>Why do you want to move into product management?</b><svg class="ph-chev"><use href="#i-chev-u"/></svg></div><div class="ph-ra"><div class="ph-note">Based on: Campus Shuttle App: Rider Research &amp; Launch</div><p>Two parts: what pulled me toward product, and proof I already do the work. I ran rider interviews and shipped with two engineers in six weeks.</p></div></div><div class="ph-row"><div class="ph-rq"><time>9:40</time><b>How would you measure success for a new feature?</b><svg class="ph-chev"><use href="#i-chev-d"/></svg></div><div class="ph-ra"><p>Pick one outcome metric first, then a guardrail. For the study planner, that was weekly active planners, with uninstalls as the guardrail.</p></div></div></div><div class="ph-div"></div><div class="ph-bar"><span class="ph-pill"><svg><use href="#i-mic"/></svg>Listen</span><span class="ph-ask"><span>Ask Poise</span><span class="ph-ret"><svg><use href="#i-return"/></svg></span></span><svg class="ph-more"><use href="#i-ellipsis"/></svg></div></div></div>
+          <div class="hl-text"><h3>Look back after.</h3><p>History files each session under its interview, with every question and the answer Poise gave. Sessions are kept only if you turn saving on.</p></div>
+          <div class="hl-art desk" aria-hidden="true"><div class="desk-sheen"></div><div class="phud"><div class="ph-tabs"><span class="ph-tab">Live</span><span class="ph-tab">Practice</span><span class="ph-tab on">History</span></div><div class="ph-div"></div><div class="ph-head"><span><svg class="ph-chev"><use href="#i-chev-l"/></svg>Meetings</span><span>Copy transcript</span></div><div class="ph-title">Northwind · Phone screen</div><div class="ph-div"></div><div class="ph-hist"><div class="ph-row open"><div class="ph-rq"><time>2:14</time><b>Why do you want to move into product management?</b><svg class="ph-chev"><use href="#i-chev-u"/></svg></div><div class="ph-ra"><div class="ph-note">Based on: Campus Shuttle App: Rider Research &amp; Launch</div><p>Two parts: what pulled me toward product, and proof I already do the work. I ran rider interviews and shipped with two engineers in six weeks.</p></div></div><div class="ph-row"><div class="ph-rq"><time>9:40</time><b>How would you measure success for a new feature?</b><svg class="ph-chev"><use href="#i-chev-d"/></svg></div><div class="ph-ra"><p>Pick one outcome metric first, then a guardrail. For the study planner, that was weekly active planners, with uninstalls as the guardrail.</p></div></div></div><div class="ph-div"></div><div class="ph-bar"><span class="ph-pill"><svg><use href="#i-mic"/></svg>Listen</span><span class="ph-ask"><span>Ask Poise</span><span class="ph-ret"><svg><use href="#i-return"/></svg></span></span><svg class="ph-more"><use href="#i-ellipsis"/></svg></div></div></div>
         </article>
         <article class="hl-card">
-          <div class="hl-text"><h3>Make it yours.</h3><p>Set text size and background opacity, nudge or scroll the window, and check it all in the Test tab.</p></div>
+          <div class="hl-text"><h3>Make it yours.</h3><p>Set text size and background opacity, and nudge or scroll the window from the keyboard.</p></div>
           <div class="hl-art desk" aria-hidden="true"><div class="desk-sheen"></div><div class="phud tune"><div class="ph-tabs"><span class="ph-tab on">Live</span><span class="ph-tab">Practice</span><span class="ph-tab">History</span></div><div class="ph-div"></div><div class="ph-body"><div class="ph-turn show "><div class="ph-q">Tell me about a time you changed your mind.</div><div class="ph-note">Based on: Club Event App: Pricing Test</div><p class="ph-ans">I assumed students wanted lower prices. The test showed they wanted fewer steps, so we cut checkout to one screen.</p></div></div><div class="ph-div"></div><div class="ph-bar"><span class="ph-pill on"><span class="ph-lvl"><i></i><i></i><i></i><i></i></span>Listening</span><span class="ph-ask"><span>Ask Poise</span><span class="ph-ret"><svg><use href="#i-return"/></svg></span></span><svg class="ph-more"><use href="#i-ellipsis"/></svg></div></div></div>
         </article>
       </div>
@@ -308,7 +363,7 @@
       <div class="facts">
         <div class="fact reveal">
           <h3>Stays on your Mac.</h3>
-          <p>Your profile, your API keys and any saved history live on your Mac. Keys sit in a file only your account can read.</p>
+          <p>Your profile, company notes, interviews, chats and any saved history live on your Mac. Keys sit in a file only your account can read. Calendar access is read-only.</p>
         </div>
         <div class="fact reveal">
           <h3>History off by default.</h3>
@@ -316,7 +371,7 @@
         </div>
         <div class="fact reveal">
           <h3>You pick who hears what.</h3>
-          <p>To write a cue, the transcript and your profile go only to the AI provider you choose. Audio goes only to the speech service you choose. Pair Apple's on-device speech or local Whisper with a local model to keep everything on your Mac.</p>
+          <p>To answer a chat or write a cue, your message or the transcript and your profile go only to the AI provider you choose. Audio goes only to the speech service you choose. Pair Apple's on-device speech or local Whisper with a local model to keep everything on your Mac.</p>
         </div>
       </div>
     </div>
@@ -338,7 +393,7 @@
             <p class="t-line" style="--i:1"><span class="ok">✓</span> Asked about your resume and stories, wrote your profile</p>
             <p class="t-line" style="--i:2"><span class="ok">✓</span> Walked you through your AI key</p>
             <p class="t-line" style="--i:3"><span class="ok">✓</span> Helped you grant microphone and audio permissions</p>
-            <p class="t-line" style="--i:4"><span class="pr">agent</span> Poise is in your menu bar. Try the Test tab.</p>
+            <p class="t-line" style="--i:4"><span class="pr">agent</span> Poise is open. Start a chat to prepare.</p>
           </div>
         </div>
         <ol class="setup-steps">
@@ -360,7 +415,7 @@
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></span><span>Start or pause listening</span></div>
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Return</kbd></span><span>Write a cue now</span></div>
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>D</kbd></span><span>Cue for a follow-up question</span></div>
-        <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>H</kbd></span><span>Show or hide the window</span></div>
+        <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>H</kbd></span><span>Interview Mode on or off</span></div>
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd></span><span>Switch interview round</span></div>
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd></span><span>Compact or expanded view</span></div>
         <div class="key-row"><span class="combo"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd><kbd>→</kbd></span><span>Slide the window</span></div>
@@ -386,6 +441,10 @@
         <details class="reveal">
           <summary>Does it cost anything?</summary>
           <p>Poise doesn't need an account. Your AI provider may charge for the requests you make with your own key, depending on your plan.</p>
+        </details>
+        <details class="reveal">
+          <summary>Do I have to connect my calendar?</summary>
+          <p>No. You can add interviews yourself. If you connect it, Poise only reads events to suggest interviews, and it never changes your calendar.</p>
         </details>
         <details class="reveal">
           <summary>Can I use it in a real interview?</summary>
